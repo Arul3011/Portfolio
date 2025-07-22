@@ -91,7 +91,7 @@ export default function Skills() {
 
           {/* Languages & Tools */}
           <div>
-            <h3 className="text-xl font-semibold mb-6 text-center">Languages & Tools</h3>
+            <h3 className="text-xl font-semibold mb-6 text-center">Tools</h3>
             <div className="space-y-6">
               {languagesAndTools.map((skill, index) => (
                 <div key={index} className="flex items-center justify-between">

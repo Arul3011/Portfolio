@@ -53,12 +53,12 @@ export default function Header() {
               Home
             </a>
             <a
-              href="#portfolio"
+              href="#projects"
               className={`text-sm font-medium transition-colors hover:text-yellow-500 ${
                 activeSection === "portfolio" ? "text-yellow-500" : ""
               }`}
             >
-              Portfolio
+              Projects
             </a>
             <a
               href="#skills"

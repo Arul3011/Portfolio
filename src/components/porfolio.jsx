@@ -87,7 +87,7 @@ export default function Portfolio() {
   const totalPages = Math.ceil(filteredProjects.length / projectsPerPage)
 
   return (
-    <section id="portfolio" className="py-16">
+    <section id="projects" className="py-16">
       <div className="text-center mb-12">
         <h2 className="text-3xl font-bold mb-2">
           Projects <span className="text-blue-500">📊</span>

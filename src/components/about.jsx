@@ -32,7 +32,7 @@ export default function AboutMe() {
                 <Clock className="h-5 w-5 text-gray-600 dark:text-gray-400" />
               </div>
               <h3 className="font-semibold">Experience</h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Fresher & Freelanzer</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Fresher & Freelancer</p>
             </div>
             <div className="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-sm text-center">
               <div className="flex justify-center mb-2">

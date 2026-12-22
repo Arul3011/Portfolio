@@ -10,9 +10,9 @@
   --fg-subtle: #8a8a93;
   --line: #e7e5e4;
   --line-strong: #d6d3d1;
-  --accent: #0d9488;          /* teal 600 */
+  --accent: #0f766e;          /* teal 700: white text on it passes WCAG AA */
   --accent-fg: #ffffff;
-  --accent-soft: rgb(13 148 136 / 0.1);
+  --accent-soft: rgb(15 118 110 / 0.1);
   --grid: rgb(12 12 14 / 0.05);
 }
 
@@ -107,6 +107,15 @@ body {
   transform: none;
 }
 
+/* Load animation for the hero: runs from CSS alone and always ends visible */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-in {
+  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @keyframes ping-soft {
   75%, 100% { transform: scale(2.2); opacity: 0; }
 }
@@ -117,5 +126,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
+  .fade-in { animation: none; }
   .animate-ping-soft { animation: none; }
 }

@@ -11,12 +11,13 @@
     <!-- Apply the saved theme before first paint (dark by default) to avoid a flash -->
     <script>
       (function () {
+        var t = "dark";
         try {
-          var t = localStorage.getItem("theme") || "dark";
-          if (t === "dark") document.documentElement.classList.add("dark");
-        } catch (e) {
-          document.documentElement.classList.add("dark");
-        }
+          t = localStorage.getItem("theme") || "dark";
+        } catch (e) {}
+        if (t === "dark") document.documentElement.classList.add("dark");
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", t === "dark" ? "#09090b" : "#fafaf9");
       })();
     </script>
 

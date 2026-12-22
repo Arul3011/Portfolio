@@ -15,12 +15,15 @@ const channels = [
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" })
   const [copied, setCopied] = useState(false)
+  const [sent, setSent] = useState(false)
 
   const handleChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
 
-  // No back-end: open the visitor's mail app with the message filled in.
+  // No back-end: open the visitor's mail app with the message filled in,
+  // and show a fallback in case no mail app is set up.
   const handleSubmit = (e) => {
     e.preventDefault()
+    setSent(true)
     const subject = `Portfolio enquiry from ${form.name}`
     const body = `${form.message}\n\n— ${form.name} (${form.email})`
     window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
@@ -120,6 +123,18 @@ export default function Contact() {
               >
                 Send message <Send className="size-4" />
               </button>
+              <p role="status" className="mt-4 text-sm text-muted">
+                {sent && (
+                  <>
+                    Your email app should open with the message ready to send. If nothing opened,
+                    email me directly at{" "}
+                    <a href={`mailto:${site.email}`} className="font-medium text-brand underline-offset-4 hover:underline">
+                      {site.email}
+                    </a>
+                    .
+                  </>
+                )}
+              </p>
             </form>
           </Reveal>
         </div>

@@ -12,6 +12,9 @@ export function ModeToggle() {
     setTheme(next)
     localStorage.setItem("theme", next)
     document.documentElement.classList.toggle("dark", next === "dark")
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", next === "dark" ? "#09090b" : "#fafaf9")
   }
 
   return (

@@ -85,8 +85,9 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile menu */}
+      {/* Mobile menu: `inert` keeps the closed menu out of the tab order and accessibility tree */}
       <div
+        inert={!open}
         className={cn(
           "md:hidden mx-auto mt-2 max-w-6xl overflow-hidden rounded-3xl border border-line bg-bg/95 backdrop-blur-xl transition-all duration-300",
           open ? "max-h-96 opacity-100" : "max-h-0 opacity-0 border-transparent pointer-events-none"

@@ -1,64 +1,92 @@
-import img from '/my.jpg'
-import { Button } from "./ui/button"
-import { Download, Users, Award, Clock } from "lucide-react"
+import { BrainCircuit, Cloud, Download, ServerCog } from "lucide-react"
+import { Reveal, Section, SectionHeading } from "./section"
+import { site } from "../lib/site"
+
+const focus = [
+  {
+    Icon: BrainCircuit,
+    title: "Agentic AI & RAG",
+    text: "Retrieval pipelines with hybrid search, RRF and reranking, LangGraph agents, MCP tools, and evaluation with RAGAS.",
+  },
+  {
+    Icon: ServerCog,
+    title: "Backend engineering",
+    text: "Python and FastAPI services with clean route, service and repository layers, async I/O, PostgreSQL and pgvector.",
+  },
+  {
+    Icon: Cloud,
+    title: "AI infrastructure",
+    text: "LLM and embedding integrations, observability with Langfuse, Docker, CI/CD and AWS Bedrock deployments.",
+  },
+]
+
+const facts = [
+  ["Current role", "Junior GenAI Engineer · NeuLeap AI"],
+  ["Previously", "AI Platform Engineer · Avasoft"],
+  ["Education", "B.Tech graduate"],
+  ["Location", site.location],
+]
 
 export default function AboutMe() {
   return (
-    <section id="about" className="py-16">
-      <div className="text-center mb-12">
-        <h2 className="text-3xl font-bold mb-2">
-          About Me <span className="text-blue-500">👨‍💻</span>
-        </h2>
-        <p className="text-gray-600 dark:text-gray-400">My introduction</p>
-      </div>
+    <Section id="about">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <SectionHeading index="04" eyebrow="About" title="From web apps to AI systems." />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        <div className="flex justify-center">
-          <div className="relative w-64 h-64 rounded-lg overflow-hidden">
-           <img
-  src={img}
-  alt="About Me"
-  className="object-cover"
-  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-/>
+        <div className="grid gap-12 md:grid-cols-[1.3fr_1fr] md:gap-16">
+          <Reveal className="space-y-5 text-base leading-relaxed text-muted md:text-lg">
+            <p>
+              I'm an AI Engineer focused on AI-powered applications, Agentic RAG systems, backend
+              services, LLM integrations and enterprise automation platforms. I'm currently a Junior
+              GenAI Engineer at NeuLeap AI. Before that I spent nine months at Avasoft as an AI
+              Platform Engineer, building FastAPI back-ends, RAG pipelines and LangChain / LangGraph
+              agent workflows, and contributing to Databricks automation.
+            </p>
+            <p>
+              I started out building full-stack web apps with React and Node.js, and that product
+              sense still shapes how I build AI: grounded answers, measurable quality and services that
+              are easy to run. Right now I'm going deeper into Rust, distributed systems and
+              multi-agent architectures.
+            </p>
+            <a
+              href={site.cv}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="!mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-fg px-6 text-sm font-medium text-bg transition-opacity hover:opacity-85"
+            >
+              <Download className="size-4" />
+              Download CV
+            </a>
+          </Reveal>
 
-          </div>
+          <Reveal delay={120}>
+            <dl className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-elev/40">
+              {facts.map(([k, v]) => (
+                <div key={k} className="flex items-center justify-between gap-4 px-5 py-4">
+                  <dt className="font-mono text-xs uppercase tracking-widest text-subtle">{k}</dt>
+                  <dd className="text-right text-sm font-medium text-fg">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
         </div>
 
-        <div>
-          <div className="grid grid-cols-3 gap-4 mb-6">
-            <div className="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-sm text-center">
-              <div className="flex justify-center mb-2">
-                <Clock className="h-5 w-5 text-gray-600 dark:text-gray-400" />
+        <div className="mt-16 grid gap-4 md:grid-cols-3">
+          {focus.map(({ Icon, title, text }, i) => (
+            <Reveal
+              key={title}
+              delay={i * 100}
+              className="group rounded-2xl border border-line bg-elev/40 p-6 transition-colors hover:border-line-strong"
+            >
+              <div className="inline-flex size-10 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                <Icon className="size-5" />
               </div>
-              <h3 className="font-semibold">Experience</h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Fresher & Freelancer</p>
-            </div>
-            <div className="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-sm text-center">
-              <div className="flex justify-center mb-2">
-                <Users className="h-5 w-5 text-gray-600 dark:text-gray-400" />
-              </div>
-              <h3 className="font-semibold">Clients</h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400">2</p>
-            </div>
-            <div className="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-sm text-center">
-              <div className="flex justify-center mb-2">
-                <Award className="h-5 w-5 text-gray-600 dark:text-gray-400" />
-              </div>
-              <h3 className="font-semibold">Projects</h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400">5+</p>
-            </div>
-          </div>
-
-          <p className="text-gray-700 dark:text-gray-300 mb-6">
-           I'm a final-year B.Tech student with a strong passion for web development and user interface design. Over the past few years, I've built several personal and academic projects focused on clean, responsive UI/UX. I enjoy bringing ideas to life through code and continuously seek out new challenges to improve my skills. I'm currently exploring opportunities to grow as a developer and contribute to impactful real-world projects.
-          </p>
-
-          <Button className="bg-gray-900 hover:bg-gray-800 text-white dark:bg-gray-800 dark:hover:bg-gray-700" onClick={() => window.open("https://drive.google.com/file/d/1b9JNCcgde23kxvZG9dXSjNh5yWyYTB_P/", "_blank", "noopener,noreferrer")}>
-            Download CV <Download className="ml-2 h-4 w-4"  />
-          </Button>
+              <h3 className="mt-5 font-display text-lg font-semibold text-fg">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
+            </Reveal>
+          ))}
         </div>
       </div>
-    </section>
+    </Section>
   )
 }

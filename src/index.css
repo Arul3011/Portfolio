@@ -1,2 +1,121 @@
-@custom-variant dark (html.dark &);
 @import "tailwindcss";
+@custom-variant dark (html.dark &);
+
+/* ---------- Design tokens ---------- */
+:root {
+  --bg: #fafaf9;
+  --bg-elev: #ffffff;
+  --fg: #0c0c0e;
+  --fg-muted: #57575f;
+  --fg-subtle: #8a8a93;
+  --line: #e7e5e4;
+  --line-strong: #d6d3d1;
+  --accent: #0d9488;          /* teal 600 */
+  --accent-fg: #ffffff;
+  --accent-soft: rgb(13 148 136 / 0.1);
+  --grid: rgb(12 12 14 / 0.05);
+}
+
+html.dark {
+  --bg: #09090b;
+  --bg-elev: #111114;
+  --fg: #f4f4f5;
+  --fg-muted: #a1a1aa;
+  --fg-subtle: #71717a;
+  --line: #1f1f24;
+  --line-strong: #2e2e35;
+  --accent: #2dd4bf;          /* teal 400 */
+  --accent-fg: #042f2e;
+  --accent-soft: rgb(45 212 191 / 0.1);
+  --grid: rgb(255 255 255 / 0.04);
+}
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-bg: var(--bg);
+  --color-elev: var(--bg-elev);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-subtle: var(--fg-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--accent);
+  --color-brand-fg: var(--accent-fg);
+  --color-brand-soft: var(--accent-soft);
+
+  /* tokens used by the shadcn-style ui components */
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-primary: var(--fg);
+  --color-primary-foreground: var(--bg);
+  --color-accent: var(--accent-soft);
+  --color-accent-foreground: var(--fg);
+  --color-input: var(--line-strong);
+  --color-ring: var(--accent);
+  --color-muted-foreground: var(--fg-subtle);
+  --color-destructive: #ef4444;
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+/* ---------- Decorative ---------- */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
+}
+
+.glow {
+  background: radial-gradient(closest-side, var(--accent-soft), transparent);
+  filter: blur(20px);
+}
+
+/* ---------- Scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes ping-soft {
+  75%, 100% { transform: scale(2.2); opacity: 0; }
+}
+.animate-ping-soft {
+  animation: ping-soft 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .animate-ping-soft { animation: none; }
+}

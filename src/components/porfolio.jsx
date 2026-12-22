@@ -1,9 +1,3 @@
-import waste from "../assets/waste.jpeg"
-import blog from "../assets/blog.jpeg"
-import country from "../assets/country.jpeg"
-import chat from "../assets/chat.jpeg"
-import counseling from "../assets/counsling.jpeg"
-
 import { ArrowUpRight, ChevronRight, Github } from "lucide-react"
 import { Reveal, Section, SectionHeading } from "./section"
 import { site } from "../lib/site"
@@ -66,44 +60,6 @@ const aiProjects = [
       "Evaluated with RAGAS: faithfulness, context precision / recall and factual correctness",
     ],
     tags: ["Python", "FastAPI", "LangChain", "pgvector", "Gemini Embeddings", "RAGAS"],
-  },
-]
-
-const webProjects = [
-  {
-    title: "Waste Management Marketplace",
-    tags: ["Next.js", "MongoDB", "Firebase"],
-    image: waste,
-    github: "https://github.com/Arul3011/wast-management-app",
-    demo: "https://wast-management-app.vercel.app",
-  },
-  {
-    title: "Blog Platform",
-    tags: ["React", "Quill", "Node.js"],
-    image: blog,
-    github: "https://github.com/Arul3011/blogapp",
-    demo: "https://blogapp-pi-seven.vercel.app/",
-  },
-  {
-    title: "Real-time Chat Rooms",
-    tags: ["React", "Socket.IO"],
-    image: chat,
-    github: "https://github.com/Arul3011/chat-room",
-    demo: "https://chat-room-sand-xi.vercel.app",
-  },
-  {
-    title: "Counseling Predictor",
-    tags: ["React", "Python"],
-    image: counseling,
-    github: "https://github.com/Arul3011/counselingpredictor",
-    demo: "https://counselingpredictor.vercel.app/",
-  },
-  {
-    title: "Country Explorer",
-    tags: ["React", "REST API"],
-    image: country,
-    github: "https://github.com/Arul3011/countriesDetails",
-    demo: "https://countrydetailss.netlify.app/",
   },
 ]
 
@@ -200,37 +156,6 @@ function AIProjectCard({ p, featured = false, delay = 0 }) {
   )
 }
 
-function WebProjectCard({ p, delay }) {
-  return (
-    <Reveal
-      as="article"
-      delay={delay}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-elev/40 transition-colors hover:border-line-strong"
-    >
-      <div className="aspect-[16/10] overflow-hidden bg-line">
-        <img
-          src={p.image}
-          alt={`${p.title} screenshot`}
-          loading="lazy"
-          className="size-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
-        />
-      </div>
-      <div className="flex flex-1 flex-col p-5">
-        <h4 className="font-display text-base font-semibold text-fg">{p.title}</h4>
-        <p className="mt-1 font-mono text-[11px] text-subtle">{p.tags.join(" · ")}</p>
-        <div className="mt-auto flex gap-4 pt-4 text-sm">
-          <a href={p.demo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-fg hover:text-brand">
-            Demo <ArrowUpRight className="size-3.5" />
-          </a>
-          <a href={p.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-muted hover:text-fg">
-            <Github className="size-3.5" /> Code
-          </a>
-        </div>
-      </div>
-    </Reveal>
-  )
-}
-
 export default function Portfolio() {
   return (
     <Section id="projects">
@@ -247,13 +172,7 @@ export default function Portfolio() {
           ))}
         </div>
 
-        <Reveal className="mt-24 mb-8 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-brand">Earlier work</p>
-            <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight text-fg md:text-3xl">
-              Full-stack web projects
-            </h3>
-          </div>
+        <Reveal className="mt-10 flex justify-center">
           <a
             href={site.socials.github}
             target="_blank"
@@ -264,12 +183,6 @@ export default function Portfolio() {
             <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
         </Reveal>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {webProjects.map((p, i) => (
-            <WebProjectCard key={p.title} p={p} delay={(i % 3) * 80} />
-          ))}
-        </div>
       </div>
     </Section>
   )

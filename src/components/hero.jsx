@@ -7,7 +7,7 @@ const stats = [
   { value: "Now", label: "Junior GenAI Engineer, NeuLeap AI" },
   { value: "9 mo", label: "AI Platform Engineer, Avasoft" },
   { value: "4", label: "AI & RAG systems built" },
-  { value: "5+", label: "Full-stack web apps shipped" },
+  { value: "B.Tech", label: "Computer Science graduate" },
 ]
 
 const socials = [

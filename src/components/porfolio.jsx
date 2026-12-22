@@ -1,242 +1,189 @@
+import { ArrowUpRight, ChevronRight, Github } from "lucide-react"
+import { Reveal, Section, SectionHeading } from "./section"
+import { site } from "../lib/site"
 
-import wast from "../assets/waste.jpeg"
-import blog from "../assets/blog.jpeg"
-import country from "../assets/country.jpeg"
-import chat from "../assets/chat.jpeg"
-import counsling from "../assets/counsling.jpeg"
-
-
-import { useState } from "react"
-import { Button } from "./ui/button"
-import { Laptop, Code, Layout, Database, Server, Search } from "lucide-react"
-
-const categories = [
-  { id: "all", label: "All", icon: <Laptop className="h-4 w-4" /> },
-  { id: "web", label: "Web", icon: <Code className="h-4 w-4" /> },
-  { id: "design", label: "Design", icon: <Layout className="h-4 w-4" /> },
-  { id: "api", label: "APIs", icon: <Database className="h-4 w-4" /> },
+const aiProjects = [
   {
-    id: "contributions",
-    label: "Contributions",
-    icon: <Server className="h-4 w-4" />,
-  },
-  { id: "research", label: "Research", icon: <Search className="h-4 w-4" /> },
-]
-
-const projects = [
- {
-  id:1,
-  title : "Waste Management App",
-  category:"web",
-  image:wast,
-  github:"https://github.com/Arul3011/wast-management-app",
-  demo:"https://wast-management-app.vercel.app"
-
- },
- {
-  id:2,
-  title : "Blog Application",
-  category:"web",
-  image:blog,
-  github:"https://github.com/Arul3011/blogapp",
-  demo:"https://blogapp-pi-seven.vercel.app/"
-
- },
- {
-   id:3,
-   title : "Chat Room Application",
-   category:"web",
-   image:chat,
-   github:"https://github.com/Arul3011/chat-room",
-   demo: "https://chat-room-sand-xi.vercel.app"
-   
+    title: "Agentic RAG Platform",
+    subtitle: "Conversation-centric document Q&A",
+    description:
+      "A conversational document Q&A system with a multi-strategy retrieval pipeline, persistent memory and built-in evaluation and tracing.",
+    flow: ["Documents", "Hybrid search", "RRF", "Rerank", "LLM agent"],
+    points: [
+      "Semantic, keyword and metadata search tools fused with Reciprocal Rank Fusion, then reranked",
+      "Conversation memory with PostgreSQL checkpointing and LLM-based summarisation",
+      "Quality measured with RAGAS; traces and observability with Langfuse",
+      "FastAPI backend organised into route, service and repository layers",
+    ],
+    tags: ["Python", "FastAPI", "LangGraph", "pgvector", "ChromaDB", "Gemini Embeddings", "OpenRouter", "RAGAS", "Langfuse"],
+    github: "https://github.com/Arul3011/Agentic-RAG-Platform-Conversation-Centric-Document-Q-A-System",
+    demo: "https://agentic-rag-platform-conversation-c-eight.vercel.app",
   },
   {
-    id:4,
-    title : "Counseling Predictor Application",
-    category:"web",
-    image:counsling,
-    github:"https://github.com/Arul3011/counselingpredictor",
-    demo:"https://counselingpredictor.vercel.app/"
-  
-   },
- {
-  id:5,
-  title : "Country Details Application",
-  category:"web",
-  image:country,
-  github:"https://github.com/Arul3011/countriesDetails",
-  demo:"https://countrydetailss.netlify.app/"
-
- },
-
+    title: "Clinical Trials Agentic AI Platform",
+    subtitle: "AACT database · MCP architecture",
+    description:
+      "Ask questions about clinical trials in plain language. An orchestration agent routes each question to SQL or document-retrieval tools exposed through MCP servers.",
+    flow: ["UI", "Orchestrator agent", "SQL MCP + RAG MCP", "PostgreSQL"],
+    points: [
+      "Separate SQL MCP and RAG MCP servers built with FastMCP",
+      "Agent orchestration with LangChain create_agent on AWS Bedrock (Amazon Nova Pro / Lite)",
+      "Reusable agent skills for querying and comparing trials; persistent conversations",
+      "Multi-service Docker architecture, with an AWS deployment design (S3, CloudFront, API Gateway, ALB, ECS)",
+    ],
+    tags: ["LangChain", "MCP", "FastMCP", "AWS Bedrock", "PostgreSQL", "Langfuse", "Docker"],
+  },
+  {
+    title: "Databricks Genie Space Automation",
+    subtitle: "Provisioning for natural-language analytics",
+    context: "Avasoft",
+    description:
+      "Automates the path from raw source tables to a ready-to-use Databricks Genie Space, with human review built into the workflow.",
+    flow: ["Source tables", "Bronze", "Silver", "Gold", "Genie Space"],
+    points: [
+      "FastAPI backend and React front-end components",
+      "Source-table analysis and automated ETL notebook generation",
+      "Human review and approval pauses before provisioning",
+      "Genie API, Unity Catalog, Delta Lake and Lakeview dashboard integration",
+    ],
+    tags: ["Python", "FastAPI", "React", "Databricks", "Unity Catalog", "Delta Lake"],
+  },
+  {
+    title: "Medical Literature RAG Assistant",
+    subtitle: "Evidence-grounded answers",
+    description:
+      "Answers questions from indexed biomedical research articles, and says so when the evidence is insufficient instead of guessing.",
+    flow: ["Research papers", "pgvector", "Retrieve", "Grounded answer"],
+    points: [
+      "Semantic retrieval over indexed biomedical literature",
+      "Insufficient-evidence response to reduce unsupported answers",
+      "Evaluated with RAGAS: faithfulness, context precision / recall and factual correctness",
+    ],
+    tags: ["Python", "FastAPI", "LangChain", "pgvector", "Gemini Embeddings", "RAGAS"],
+  },
 ]
 
-export default function Portfolio() {
-  const [activeCategory, setActiveCategory] = useState("all")
-  const [currentPage, setCurrentPage] = useState(1)
-  const projectsPerPage = 6
-
-  const filteredProjects =
-    activeCategory === "all" ? projects : projects.filter((project) => project.category === activeCategory)
-
-  const indexOfLastProject = currentPage * projectsPerPage
-  const indexOfFirstProject = indexOfLastProject - projectsPerPage
-  const currentProjects = filteredProjects.slice(indexOfFirstProject, indexOfLastProject)
-
-  const totalPages = Math.ceil(filteredProjects.length / projectsPerPage)
-
+function Flow({ steps }) {
   return (
-    <section id="projects" className="py-16">
-      <div className="text-center mb-12">
-        <h2 className="text-3xl font-bold mb-2">
-          Projects <span className="text-blue-500">📊</span>
-        </h2>
-        <p className="text-gray-600 dark:text-gray-400">My recent work</p>
+    <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+      {steps.map((s, i) => (
+        <span key={s} className="flex items-center gap-1.5">
+          <span className="rounded-md border border-brand/30 bg-brand-soft px-2 py-1 text-fg">{s}</span>
+          {i < steps.length - 1 && <ChevronRight className="size-3.5 text-brand" aria-hidden />}
+        </span>
+      ))}
+    </div>
+  )
+}
+
+function AIProjectCard({ p, featured = false, delay = 0 }) {
+  return (
+    <Reveal
+      as="article"
+      delay={delay}
+      className={[
+        "relative flex flex-col overflow-hidden rounded-3xl border border-line bg-elev/40 p-6 transition-colors hover:border-line-strong md:p-8",
+        featured ? "" : "lg:p-7",
+      ].join(" ")}
+    >
+      {featured && (
+        <div aria-hidden className="glow pointer-events-none absolute -right-24 -top-24 size-96 opacity-80" />
+      )}
+
+      <div className="relative flex flex-wrap items-center gap-2">
+        {featured && (
+          <span className="font-mono text-xs uppercase tracking-widest text-brand">Featured</span>
+        )}
+        {p.context && (
+          <span className="rounded-full border border-line px-2.5 py-0.5 font-mono text-[11px] text-subtle">
+            {p.context}
+          </span>
+        )}
       </div>
 
-      <div className="flex flex-wrap justify-center gap-2 mb-8">
-        {categories.map((category) => (
-          <Button
-            key={category.id}
-            variant={activeCategory === category.id ? "default" : "outline"}
-            className={`flex items-center gap-2 ${
-              activeCategory === category.id ? "bg-gray-900 text-white dark:bg-gray-800" : "bg-transparent"
-            }`}
-            onClick={() => {
-              setActiveCategory(category.id)
-              setCurrentPage(1)
-            }}
-          >
-            {category.icon}
-            {category.label}
-          </Button>
+      <h3 className={["relative mt-3 font-display font-semibold tracking-tight text-fg", featured ? "text-2xl md:text-3xl" : "text-xl md:text-2xl"].join(" ")}>
+        {p.title}
+      </h3>
+      <p className="relative mt-1 text-sm text-subtle">{p.subtitle}</p>
+      <p className="relative mt-4 max-w-3xl text-sm leading-relaxed text-muted md:text-[15px]">{p.description}</p>
+
+      <div className="relative mt-6">
+        <Flow steps={p.flow} />
+      </div>
+
+      <ul className={["relative mt-6 grid gap-2.5", featured ? "md:grid-cols-2 md:gap-x-8" : ""].join(" ")}>
+        {p.points.map((pt) => (
+          <li key={pt} className="flex gap-3 text-sm leading-relaxed text-muted">
+            <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-brand" />
+            {pt}
+          </li>
         ))}
-      </div>
+      </ul>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {currentProjects.map((project) => (
-          <div
-            key={project.id}
-            className="bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-md transition-transform hover:scale-105"
-          >
-            <div className="relative h-48">
-            <img
-              src={project.image }
-              alt={project.title}
-              className="object-cover"
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-            />
-            </div>
-            <div className="p-4">
-              <h3 className="font-semibold text-lg mb-2">{project.title}</h3>
-              <div className="flex justify-between mt-4">
-                <a
-                  target="_blank"
-                  href={project.github}
-                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white flex items-center"
-                >
-                  <svg className="h-4 w-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                  </svg>
-                  Github
-                </a>
-                <a
-                  href={project.demo}
-                  target="_blank"
-                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white flex items-center"
-                >
-                  <svg
-                    className="h-4 w-4 mr-1"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                    />
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-                    />
-                  </svg>
-                  Demo
-                </a>
-              </div>
-            </div>
-          </div>
+      <ul className="relative mt-6 flex flex-wrap gap-2">
+        {p.tags.map((t) => (
+          <li key={t} className="rounded-full border border-line px-2.5 py-1 font-mono text-[11px] text-muted">
+            {t}
+          </li>
         ))}
-      </div>
+      </ul>
 
-      {totalPages > 1 && (
-        <div className="flex justify-center mt-8">
-          <div className="flex items-center space-x-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setCurrentPage(1)}
-              disabled={currentPage === 1}
-              className="w-8 h-8 p-0"
+      {(p.demo || p.github) && (
+        <div className="relative mt-auto flex items-center gap-2 pt-7">
+          {p.demo && (
+            <a
+              href={p.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-fg px-4 text-sm font-medium text-bg transition-opacity hover:opacity-85"
             >
-              <span className="sr-only">First page</span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <polyline points="11 17 6 12 11 7"></polyline>
-                <polyline points="18 17 13 12 18 7"></polyline>
-              </svg>
-            </Button>
-            {Array.from({ length: totalPages }).map((_, index) => (
-              <Button
-                key={index}
-                variant={currentPage === index + 1 ? "default" : "outline"}
-                size="sm"
-                onClick={() => setCurrentPage(index + 1)}
-                className={`w-8 h-8 p-0 ${currentPage === index + 1 ? "bg-gray-900 text-white dark:bg-gray-800" : ""}`}
-              >
-                {index + 1}
-              </Button>
-            ))}
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setCurrentPage(totalPages)}
-              disabled={currentPage === totalPages}
-              className="w-8 h-8 p-0"
+              Live demo <ArrowUpRight className="size-4" />
+            </a>
+          )}
+          {p.github && (
+            <a
+              href={p.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line-strong px-4 text-sm font-medium text-fg transition-colors hover:bg-elev"
             >
-              <span className="sr-only">Last page</span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <polyline points="13 17 18 12 13 7"></polyline>
-                <polyline points="6 17 11 12 6 7"></polyline>
-              </svg>
-            </Button>
-          </div>
+              <Github className="size-4" /> Code
+            </a>
+          )}
         </div>
       )}
-    </section>
+    </Reveal>
+  )
+}
+
+export default function Portfolio() {
+  return (
+    <Section id="projects">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <SectionHeading index="02" eyebrow="Selected work" title="AI systems I've built.">
+          Retrieval pipelines, agents and the backends behind them — designed to give grounded,
+          measurable answers.
+        </SectionHeading>
+
+        <AIProjectCard p={aiProjects[0]} featured />
+        <div className="mt-5 grid gap-5 lg:grid-cols-3">
+          {aiProjects.slice(1).map((p, i) => (
+            <AIProjectCard key={p.title} p={p} delay={i * 100} />
+          ))}
+        </div>
+
+        <Reveal className="mt-10 flex justify-center">
+          <a
+            href={site.socials.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-fg"
+          >
+            More on GitHub
+            <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
+        </Reveal>
+      </div>
+    </Section>
   )
 }
